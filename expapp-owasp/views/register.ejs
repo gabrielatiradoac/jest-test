@@ -1,0 +1,47 @@
+<%- include('header'); %>
+<%- include('nav'); %>
+
+<main>
+  <h3>Sign Up</h3>
+
+  <% if (errors && errors.general) { %>
+    <p style="color:red;"><%= errors.general %></p>
+  <% } %>
+
+  <form action="/register" method="POST">
+    <label for="username">Username</label>
+    <% if (errors && errors.username) { %>
+      <p style="color:red; margin: 4px 0 8px;"><%= errors.username %></p>
+    <% } %>
+    <input
+      type="text"
+      id="username"
+      name="username"
+      value="<%= typeof username !== 'undefined' ? username : '' %>"
+    >
+
+    <label for="password">Password</label>
+    <% if (errors && errors.password) { %>
+      <p style="color:red; margin: 4px 0 8px;"><%= errors.password %></p>
+    <% } %>
+    <input type="password" id="password" name="password">
+
+    <label for="email">Email</label>
+    <input
+      type="email"
+      name="email"
+      id="email"
+      value="<%= typeof email !== 'undefined' ? email : '' %>"
+    >
+
+    <label for="phone">Phone</label>
+    <input
+      type="text"
+      name="phone"
+      id="phone"
+      value="<%= typeof phone !== 'undefined' ? phone : '' %>"
+    >
+
+    <button class="btn btn-success">Submit</button>
+  </form>
+</main>
